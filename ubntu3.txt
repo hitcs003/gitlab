@@ -1,0 +1,180 @@
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git init
+Reinitialized existing Git repository in /home/ubuntu/.git/
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git checkout -b master
+fatal: a branch named 'master' already exists
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git tag v1.0
+fatal: tag 'v1.0' already exists
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git tag v2.0
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git tag -a v2.1 -m "tag for release"
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git show v1.0
+commit 30285c668e678b13a0cc87814bbda1d1185d1e6c (HEAD -> master, tag: v2.1, tag: v2.0, tag: v1.1, tag: v1.0, test, product, non, feature-branch2, dev, QAT, Nonproduct, Dev)
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Wed Oct 14 13:15:41 2026 +0530
+
+    frnd
+
+diff --git a/balu/balu b/balu/balu
+new file mode 100755
+index 0000000..c579029
+--- /dev/null
++++ b/balu/balu
+@@ -0,0 +1 @@
++echo "Welcome to git lab"
+diff --git a/balu/p5 b/balu/p5
+new file mode 100755
+index 0000000..ae15fd7
+--- /dev/null
++++ b/balu/p5
+@@ -0,0 +1 @@
++ echo "Welcome to github lab"
+diff --git a/student/j99 b/student/j99
+new file mode 100644
+index 0000000..eb74693
+--- /dev/null
++++ b/student/j99
+@@ -0,0 +1 @@
++echo "my frinduu"
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git show v2.0
+commit 30285c668e678b13a0cc87814bbda1d1185d1e6c (HEAD -> master, tag: v2.1, tag: v2.0, tag: v1.1, tag: v1.0, test, product, non, feature-branch2, dev, QAT, Nonproduct, Dev)
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Wed Oct 14 13:15:41 2026 +0530
+
+    frnd
+
+diff --git a/balu/balu b/balu/balu
+new file mode 100755
+index 0000000..c579029
+--- /dev/null
++++ b/balu/balu
+@@ -0,0 +1 @@
++echo "Welcome to git lab"
+diff --git a/balu/p5 b/balu/p5
+new file mode 100755
+index 0000000..ae15fd7
+--- /dev/null
++++ b/balu/p5
+@@ -0,0 +1 @@
++ echo "Welcome to github lab"
+diff --git a/student/j99 b/student/j99
+new file mode 100644
+index 0000000..eb74693
+--- /dev/null
++++ b/student/j99
+@@ -0,0 +1 @@
++echo "my frinduu"
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git tag -l "v2.*"
+v2.0
+v2.1
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git tag -l "v1.*"
+v1.0
+v1.1
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git tag -l "v2.*"
+v2.0
+v2.1
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git push origin v2.0
+Username for 'https://github.com':                 
+Password for 'https://github.com': 
+remote: No anonymous write access.
+fatal: Authentication failed for 'https://github.com/sartajshaik3/taj.git/'
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ git cherry picking
+fatal: unknown commit picking
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ mkdir "git cherry picking"
+mkdir: 'git cherry picking': File exists
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ mkdir "git cherry picking2"
+ubuntu@ubuntu-H610M-H-V3-DDR4:~$ cd "git cherry picking2"
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/ubuntu/git cherry picking2/.git/
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ echo "first file">alpha.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git add . && git commit -m "1st commit"
+[master (root-commit) 42e2559] 1st commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 alpha.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ echo "second file">alpha.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git add . && git commit -m "1st commit"
+[master 478225f] 1st commit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ echo "third file">gamma.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git add . && git commit -m "1st commit"
+[master c6cf2d7] 1st commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 gamma.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ echo "second file">beta.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git add . && git commit -m "1st commit"
+[master 8959160] 1st commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 beta.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git log --oneline
+8959160 (HEAD -> master) 1st commit
+c6cf2d7 1st commit
+478225f 1st commit
+42e2559 1st commit
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ rm alpha.txt beta.txt gamma.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git add .
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	deleted:    alpha.txt
+	deleted:    beta.txt
+	deleted:    gamma.txt
+
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git commit -m "all deleted"
+[master 6c61056] all deleted
+ 3 files changed, 3 deletions(-)
+ delete mode 100644 alpha.txt
+ delete mode 100644 beta.txt
+ delete mode 100644 gamma.txt
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git reflog
+6c61056 (HEAD -> master) HEAD@{0}: commit: all deleted
+8959160 HEAD@{1}: commit: 1st commit
+c6cf2d7 HEAD@{2}: commit: 1st commit
+478225f HEAD@{3}: commit: 1st commit
+42e2559 HEAD@{4}: commit (initial): 1st commit
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git log
+commit 6c610568c1fabba9ca7e9a60e176856fbc9bc171 (HEAD -> master)
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Tue Dec 1 14:40:59 2026 +0530
+
+    all deleted
+
+commit 89591600f599d1339565f004562b420d74a16b1c
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Tue Dec 1 14:40:05 2026 +0530
+
+    1st commit
+
+commit c6cf2d7eb0fd7466299412b65c0758d10446ce4f
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Tue Dec 1 14:39:56 2026 +0530
+
+    1st commit
+
+commit 478225ffe9251e20ba9dc85c3aee9b7f41d62d56
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Tue Dec 1 14:39:31 2026 +0530
+
+    1st commit
+
+commit 42e2559927f1e8231f64e4c0ca8f95081b23cd36
+Author: gumeshreddy123-cloud! <gumeshreddy123@gmail.com>
+Date:   Tue Dec 1 14:38:44 2026 +0530
+
+    1st commit
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ git cherry-pick <commit-id>
+bash: syntax error near unexpected token `newline'
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ ^C
+ubuntu@ubuntu-H610M-H-V3-DDR4:~/git cherry picking2$ 
+
